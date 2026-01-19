@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 shopping_list = pd.DataFrame(columns=["Item", "Quantity", "Price"])
 
 while True:
@@ -7,7 +8,8 @@ while True:
     print("2️⃣  Update Item")
     print("3️⃣  Remove Item")
     print("4️⃣  View List")
-    print("5️⃣  End")
+    print("5 View spending")
+    print("0  End")
 
     choice = input(" Enter your choice: ")
 
@@ -62,6 +64,16 @@ while True:
             print(f" Total cost: Rs. {total:.2f}")
 
     elif choice == "5":
+        plt.plot(shopping_list["Item"],shopping_list["Price"]*shopping_list["Quantity"])
+        plt.title("Spending productwise price")
+        plt.xticks(shopping_list["Item"])
+        plt.yticks([100,200,300,400,500,600,700,800,900,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2000])
+        plt.xlabel("Product Items")
+        plt.ylabel("Price")
+        plt.savefig("spending-pricewise.png")
+        plt.show()
+
+    elif choice == "6":
         print(" Goodbye! Happy shopping!")
         break
 
